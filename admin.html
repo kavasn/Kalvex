@@ -1,22 +1,262 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KALVEX Yönetim</title><style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#0a0b10;color:#e8eaf2;font:15px/1.5 system-ui}main{max-width:1000px;margin:auto}h1{letter-spacing:.15em;background:linear-gradient(90deg,#2d7dff,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}input,select,textarea,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #262a38;background:#13151d;color:#e8eaf2}button{cursor:pointer}button.p{background:linear-gradient(90deg,#2d7dff,#8b5cf6);border:0;color:#fff}form{display:grid;gap:10px;max-width:380px}.c{background:#13151d;border:1px solid #262a38;border-radius:12px;padding:14px;margin:10px 0}.s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.s b{font-size:28px;display:block}.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}small{color:#9aa0b4}.bar{height:8px;background:#262a38;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#8b5cf6)}a{color:#86efac}</style></head><body><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>const sb=supabase.createClient(KX.url,KX.key),$=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),ST={yeni:"Yeni",inceleniyor:"İnceleniyor",kabul:"Kabul edildi",red:"Reddedildi",devam:"Geliştirme aşamasında",tamamlandi:"Tamamlandı"};
-async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return login();
-const{data:p}=await sb.from("profiles").select("role").eq("id",session.user.id).single();
-if(!p||p.role!=="admin"){await sb.auth.signOut();return login("Bu hesap yönetici değil.")}dash()}
-function login(m=""){app.innerHTML='<h1>KALVEX</h1><h2>Yönetici Girişi</h2><p>'+esc(m)+'</p><form id=f><input id=e type=email placeholder=E-posta required><input id=pw type=password placeholder=Şifre required><button class=p>Giriş yap</button></form>';
-f.onsubmit=async x=>{x.preventDefault();const{error}=await sb.auth.signInWithPassword({email:e.value,password:pw.value});error?login("Hata: "+error.message):boot()}}
-async function dash(){const[a,m,r]=await Promise.all([sb.from("applications").select("*").order("created_at",{ascending:false}),sb.from("contact_messages").select("*").order("created_at",{ascending:false}),sb.from("reviews").select("*").order("created_at",{ascending:false})]);
-if(a.error||m.error||r.error)return app.textContent="Okunamadı: "+(a.error||m.error||r.error).message;
-const A=a.data,M=m.data,R=r.data,n=s=>A.filter(x=>x.status===s).length;
-app.innerHTML='<h1>KALVEX</h1><div class=r><b>Yönetim Paneli</b><button id=out>Çıkış</button></div><div class=s><div class=c><b>'+A.length+'</b>Toplam başvuru</div><div class=c><b>'+n("yeni")+'</b>Bekleyen</div><div class=c><b>'+n("tamamlandi")+'</b>Tamamlanan</div><div class=c><b>'+M.filter(x=>!x.is_read).length+'</b>Yeni mesaj</div><div class=c><b>'+R.filter(x=>!x.approved).length+'</b>Onay bekleyen yorum</div></div>'+
-"<h2>Başvurular</h2>"+A.map(x=>'<div class=c><b>'+esc(x["başlık"])+'</b><br><small>'+esc(x["izleme kodu"])+" · "+esc(x["kategori"])+" · "+esc(x["bütçe"])+" · "+esc(x["son tarih"])+'</small><p><b>Ad Soyad:</b> '+esc(x["tam_ad"])+'<br><b>E-posta:</b> <a href="mailto:'+esc(x["e-posta"])+'">'+esc(x["e-posta"])+'</a><br><b>Telefon:</b> '+esc(x["telefon"]||"Belirtilmedi")+'</p><p><b>Proje fikri ve açıklaması:</b><br>'+esc(x["Açıklama"])+'</p><div class=bar><i style="width:'+x["ilerleme"]+'%"></i></div><div class=r><select data-s="'+x.id+'">'+Object.entries(ST).map(([k,v])=>"<option value="+k+(k===x["durum"]?" selected":"")+">"+v+"</option>").join("")+'</select><input type=number min=0 max=100 value='+x["ilerleme"]+' data-p="'+x.id+'" style="width:80px"><button data-save="'+x.id+'">Kaydet</button><button data-upd="'+x.id+'">Aşama ekle</button><button data-del="applications:'+x.id+'">Sil</button></div></div>').join("")+
-"<h2>Mesajlar</h2>"+M.map(x=>'<div class=c><b>'+esc(x.name)+"</b> <small>"+esc(x.email)+" · "+new Date(x.created_at).toLocaleString("tr-TR")+"</small><p>"+esc(x.message)+'</p><div class=r>'+(x.is_read?"":'<button data-read="'+x.id+'">Okundu</button>')+'<button data-del="contact_messages:'+x.id+'">Sil</button></div></div>').join("")+
-"<h2>Yorumlar</h2>"+R.map(x=>'<div class=c><b>'+esc(x.name)+"</b> "+"★".repeat(x.rating)+" <small>"+(x.approved?"yayında":"onay bekliyor")+"</small><p>"+esc(x.text)+'</p><div class=r>'+(x.approved?"":'<button data-ok="'+x.id+'">Onayla</button>')+'<button data-del="reviews:'+x.id+'">Sil</button></div></div>').join("");
-out.onclick=async()=>{await sb.auth.signOut();boot()}}
-document.addEventListener("click",async e=>{const d=e.target.dataset;let q;
-if(d.save)q=sb.from("applications").update({status:document.querySelector('[data-s="'+d.save+'"]').value,progress:+document.querySelector('[data-p="'+d.save+'"]').value}).eq("id",d.save);
-else if(d.upd){const st=prompt("Aşama adı (ör. Tasarım)");if(!st)return;const nt=prompt("Not (isteğe bağlı)")||null;q=sb.from("project_updates").insert({application_id:d.upd,stage:st,note:nt,percent:+document.querySelector('[data-p="'+d.upd+'"]').value})}
-else if(d.read)q=sb.from("contact_messages").update({is_read:true}).eq("id",d.read);
-else if(d.ok)q=sb.from("reviews").update({approved:true}).eq("id",d.ok);
-else if(d.del){if(!confirm("Silinsin mi?"))return;const[t,i]=d.del.split(":");q=sb.from(t).delete().eq("id",i)}
-if(!q)return;const{error}=await q;error?alert("Hata: "+error.message):dash()});
-boot()</script></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KALVEX Yönetim</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#0a0b10;color:#e8eaf2;font:15px/1.5 system-ui}
+main{max-width:1000px;margin:auto}
+h1{letter-spacing:.15em;background:linear-gradient(90deg,#2d7dff,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+input,select,textarea,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #262a38;background:#13151d;color:#e8eaf2}
+button{cursor:pointer}
+button.p{background:linear-gradient(90deg,#2d7dff,#8b5cf6);border:0;color:#fff}
+form{display:grid;gap:10px;max-width:380px}
+.c{background:#13151d;border:1px solid #262a38;border-radius:12px;padding:14px;margin:10px 0}
+.s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.s b{font-size:28px;display:block}
+.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+small{color:#9aa0b4}
+.bar{height:8px;background:#262a38;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#8b5cf6)}
+a{color:#86efac}
+.info{margin:8px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+
+<script>
+const sb=supabase.createClient(KX.url,KX.key);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const ST={
+yeni:"Yeni",
+inceleniyor:"İnceleniyor",
+kabul:"Kabul edildi",
+red:"Reddedildi",
+devam:"Geliştirme aşamasında",
+tamamlandi:"Tamamlandı"
+};
+
+async function boot(){
+const {data:{session}}=await sb.auth.getSession();
+
+if(!session)return login();
+
+const {data:p,error}=await sb.from("profiles")
+.select("role").eq("id",session.user.id).single();
+
+if(error||!p||p.role!=="admin"){
+await sb.auth.signOut();
+return login("Bu hesap yönetici değil.");
+}
+
+dash();
+}
+
+function login(m=""){
+app.innerHTML=
+'<h1>KALVEX</h1><h2>Yönetici Girişi</h2><p>'+esc(m)+'</p>'+
+'<form id="f"><input id="e" type="email" placeholder="E-posta" required>'+
+'<input id="pw" type="password" placeholder="Şifre" required>'+
+'<button class="p">Giriş yap</button></form>';
+
+$("#f").onsubmit=async x=>{
+x.preventDefault();
+const {error}=await sb.auth.signInWithPassword({
+email:$("#e").value,
+password:$("#pw").value
+});
+if(error)login("Hata: "+error.message);
+else boot();
+};
+}
+
+async function dash(){
+
+const [a,m,r]=await Promise.all([
+sb.from("applications").select("*").order("created_at",{ascending:false}),
+sb.from("contact_messages").select("*").order("created_at",{ascending:false}),
+sb.from("reviews").select("*").order("created_at",{ascending:false})
+]);
+
+if(a.error||m.error||r.error){
+app.textContent="Okunamadı: "+(a.error||m.error||r.error).message;
+return;
+}
+
+const A=a.data||[];
+const M=m.data||[];
+const R=r.data||[];
+
+const n=s=>A.filter(x=>x.status===s).length;
+
+app.innerHTML=
+'<h1>KALVEX</h1>'+
+'<div class="r"><b>Yönetim Paneli</b><button id="out">Çıkış</button></div>'+
+
+'<div class="s">'+
+'<div class="c"><b>'+A.length+'</b>Toplam başvuru</div>'+
+'<div class="c"><b>'+n("yeni")+'</b>Bekleyen</div>'+
+'<div class="c"><b>'+n("tamamlandi")+'</b>Tamamlanan</div>'+
+'<div class="c"><b>'+M.filter(x=>!x.is_read).length+'</b>Yeni mesaj</div>'+
+'<div class="c"><b>'+R.filter(x=>!x.approved).length+'</b>Onay bekleyen yorum</div>'+
+'</div>'+
+
+'<h2>Başvurular ('+A.length+')</h2>'+
+
+(A.length?A.map(x=>
+'<div class="c">'+
+
+'<h3>'+esc(x.title||"İsimsiz proje")+'</h3>'+
+
+'<small>Takip kodu: '+esc(x.track_code)+'</small>'+
+
+'<div class="info"><b>Ad Soyad:</b> '+esc(x.full_name)+'</div>'+
+
+'<div class="info"><b>E-posta:</b> <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a></div>'+
+
+'<div class="info"><b>Telefon:</b> '+esc(x.phone||"Belirtilmedi")+'</div>'+
+
+'<div class="info"><b>Kategori:</b> '+esc(x.category)+'</div>'+
+
+'<div class="info"><b>Proje açıklaması:</b><p>'+esc(x.description)+'</p></div>'+
+
+'<div class="info"><b>Tahmini bütçe:</b> '+esc(x.budget)+'</div>'+
+
+'<div class="info"><b>Tahmini süre:</b> '+esc(x.deadline)+'</div>'+
+
+'<div class="info"><b>Başvuru tarihi:</b> '+(x.created_at?new Date(x.created_at).toLocaleString("tr-TR"):"-")+'</div>'+
+
+'<div class="info"><b>İlerleme:</b> %'+esc(x.progress??0)+'</div>'+
+
+'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,Number(x.progress)||0))+'%"></i></div>'+
+
+'<div class="r" style="margin-top:12px">'+
+'<select data-s="'+x.id+'">'+
+Object.entries(ST).map(([k,v])=>
+'<option value="'+k+'"'+(k===x.status?' selected':'')+'>'+v+'</option>'
+).join("")+
+'</select>'+
+
+'<input type="number" min="0" max="100" value="'+esc(x.progress??0)+'" data-p="'+x.id+'" style="width:80px">'+
+
+'<button data-save="'+x.id+'">Kaydet</button>'+
+'<button data-upd="'+x.id+'">Aşama ekle</button>'+
+'<button data-del="applications:'+x.id+'">Sil</button>'+
+'</div></div>'
+).join(""):'<p>Henüz başvuru bulunmuyor.</p>')+
+
+'<h2>Mesajlar ('+M.length+')</h2>'+
+
+(M.length?M.map(x=>
+'<div class="c"><b>'+esc(x.name)+'</b> <small>'+esc(x.email)+' · '+(x.created_at?new Date(x.created_at).toLocaleString("tr-TR"):"")+'</small>'+
+'<p>'+esc(x.message)+'</p><div class="r">'+
+(x.is_read?"":'<button data-read="'+x.id+'">Okundu</button>')+
+'<button data-del="contact_messages:'+x.id+'">Sil</button>'+
+'</div></div>'
+).join(""):'<p>Henüz mesaj yok.</p>')+
+
+'<h2>Yorumlar ('+R.length+')</h2>'+
+
+(R.length?R.map(x=>
+'<div class="c"><b>'+esc(x.name)+'</b> '+
+"★".repeat(Math.max(0,Math.min(5,Number(x.rating)||0)))+
+' <small>'+(x.approved?"Yayında":"Onay bekliyor")+'</small>'+
+'<p>'+esc(x.text)+'</p><div class="r">'+
+(x.approved?"":'<button data-ok="'+x.id+'">Onayla</button>')+
+'<button data-del="reviews:'+x.id+'">Sil</button>'+
+'</div></div>'
+).join(""):'<p>Henüz yorum yok.</p>');
+
+$("#out").onclick=async()=>{
+await sb.auth.signOut();
+boot();
+};
+}
+
+document.addEventListener("click",async e=>{
+
+const d=e.target.dataset;
+let q;
+
+if(d.save){
+
+const progress=Math.max(0,Math.min(100,
+Number(document.querySelector('[data-p="'+d.save+'"]').value)||0
+));
+
+const status=document.querySelector('[data-s="'+d.save+'"]').value;
+
+q=sb.from("applications").update({
+status:status,
+progress:progress
+}).eq("id",d.save);
+
+}
+
+else if(d.upd){
+
+const st=prompt("Aşama adı (ör. Tasarım)");
+if(!st)return;
+
+const nt=prompt("Not (isteğe bağlı)")||null;
+
+const progress=Math.max(0,Math.min(100,
+Number(document.querySelector('[data-p="'+d.upd+'"]').value)||0
+));
+
+q=sb.from("project_updates").insert({
+application_id:d.upd,
+stage:st,
+note:nt,
+percent:progress
+});
+
+}
+
+else if(d.read){
+
+q=sb.from("contact_messages")
+.update({is_read:true}).eq("id",d.read);
+
+}
+
+else if(d.ok){
+
+q=sb.from("reviews")
+.update({approved:true}).eq("id",d.ok);
+
+}
+
+else if(d.del){
+
+if(!confirm("Silinsin mi?"))return;
+
+const [t,i]=d.del.split(":");
+q=sb.from(t).delete().eq("id",i);
+
+}
+
+if(!q)return;
+
+const {error}=await q;
+
+if(error)alert("Hata: "+error.message);
+else dash();
+
+});
+
+boot();
+</script>
+</body>
+</html>
