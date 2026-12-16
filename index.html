@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KALVEX – Yazılım ve Teknoloji Platformu</title>
+<link rel="canonical" href="https://kavasn.github.io/Kalvex/"><meta property="og:url" content="https://kavasn.github.io/Kalvex/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="KALVEX – Yazılım ve Teknoloji Platformu"><meta property="og:description" content="Fikirlerinizi modern yazılım çözümlerine dönüştürüyoruz."><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KALVEX","email":"nebokava@gmail.com","founder":{"@type":"Person","name":"Kava_sn"},"description":"Yazılım geliştirme ve teknoloji platformu","sameAs":["https://www.instagram.com/kava_sn","https://www.tiktok.com/@kava__sn","https://x.com/kava_ksn","https://www.facebook.com/share/1DWiHHgaKr/","https://www.linkedin.com/in/kava-nebo-10357a3ba"]}</script>
+<meta name="description" content="Kalvex: fikirlerinizi modern yazılım çözümlerine dönüştürüyoruz. Web, mobil, yapay zekâ ve otomasyon.">
+<style>
+:root{--bg:#0a0b10;--bg2:#13151d;--tx:#e8eaf2;--mu:#9aa0b4;--bd:#262a38;--b:#2d7dff;--p:#8b5cf6;--sf:env(safe-area-inset-top,0px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f6f7fb;--bg2:#fff;--tx:#12141c;--mu:#586075;--bd:#dcdfea}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f6f7fb;--bg2:#fff;--tx:#12141c;--mu:#586075;--bd:#dcdfea}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.w{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;letter-spacing:.15em;text-decoration:none;background:linear-gradient(90deg,var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:18px;align-items:center}.links a{text-decoration:none;color:var(--mu);font-size:14px}.links a:hover{color:var(--tx)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);padding:10px 18px;border-radius:10px;text-decoration:none;display:inline-block}
+.pri{background:linear-gradient(90deg,var(--b),var(--p));border:0;color:#fff;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+#burger{font-size:22px;line-height:1;padding:6px 12px}
+@media(max-width:820px){.links{display:none}}
+section{padding:72px 0}h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.sub{color:var(--mu);margin:0 0 32px}
+.hero{padding:110px 0 80px;text-align:center;background:radial-gradient(600px 300px at 20% 0,#2d7dff33,transparent),radial-gradient(600px 300px at 80% 20%,#8b5cf633,transparent)}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:0 0 16px;animation:up .8s both}.hero p{color:var(--mu);max-width:620px;margin:0 auto 28px;animation:up .8s .15s both}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:up .8s .3s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.c{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:20px;transition:.2s}.c:hover{border-color:var(--b);transform:translateY(-3px)}
+.c h3{margin:0 0 6px;font-size:18px}.c p{margin:0 0 10px;color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin:0 4px 4px 0}
+.demo{font-size:12px;color:#f5b94a}.note{background:var(--bg2);border:1px dashed var(--bd);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mu);margin-bottom:20px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.flt button.on{border-color:var(--b);color:var(--b)}
+form{display:grid;gap:14px;max-width:680px}label{font-size:14px;color:var(--mu);display:grid;gap:4px}
+input,select,textarea{font:inherit;background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%}
+.hp{position:absolute;left:-9999px}.msg{padding:10px 14px;border-radius:10px;font-size:14px;display:none}.msg.ok{display:block;background:#12301f;color:#7ee2a8}.msg.er{display:block;background:#3a1519;color:#ff9aa5}
+.num{font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:16px;max-width:520px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:#000a}
+.st{color:#f5b94a;letter-spacing:2px}footer{border-top:1px solid var(--bd);padding:32px 0;color:var(--mu);font-size:14px}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}.adm td,.adm th{border-bottom:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}
+.row{display:flex;gap:8px;flex-wrap:wrap}.sm{padding:4px 10px;font-size:13px}
+.hero{position:relative;overflow:hidden;color:#e8eaf2}.hero p{color:#aab0c4}.orb{display:none}.hero .w{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:fl 12s ease-in-out infinite;pointer-events:none}
+.o1{width:320px;height:320px;background:var(--b);top:-80px;left:-60px}.o2{width:360px;height:360px;background:var(--p);right:-80px;bottom:-120px;animation-delay:-5s}
+@keyframes fl{50%{transform:translate(40px,30px) scale(1.15)}}
+.hero h1 .logo{background-size:200% 100%;animation:sh 4s linear infinite}@keyframes sh{to{background-position:200% 0}}
+.hero h1 .logo,.num{letter-spacing:0}
+button,.btn{transition:transform .2s,box-shadow .25s,border-color .2s;position:relative;overflow:hidden}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--b);box-shadow:0 8px 24px -8px var(--b)}
+button:active,.btn:active{transform:translateY(0) scale(.97)}
+.pri{background-size:200% 100%;box-shadow:0 6px 22px -6px var(--p)}.pri:hover{background-position:100% 0;box-shadow:0 10px 30px -6px var(--p)}
+.pri::after,.hero .btn:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}.pri:hover::after{transform:translateX(120%)}
+.hero .btn{padding:14px 28px;font-size:17px;border-radius:12px}
+.rv{opacity:0;transform:translateY(26px)}.rv.in{opacity:1;transform:none}
+.c.rv,h2.rv,.sub.rv,form.rv,.note.rv{transition:opacity .7s ease,transform .7s ease,border-color .2s,box-shadow .3s}
+.c.in:hover{transform:translateY(-6px);box-shadow:0 16px 40px -16px var(--b)}
+.c{position:relative}.c::before{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#2d7dff22,transparent 70%)}.c:hover::before{opacity:1}
+nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 30px -12px #0008}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--b),var(--p));transition:width .25s}.links a:hover::after{width:100%}
+dialog[open]{animation:up .35s both}dialog::backdrop{backdrop-filter:blur(4px)}
+input:focus,select:focus,textarea:focus{border-color:var(--b);box-shadow:0 0 0 3px #2d7dff33}input,select,textarea{transition:border-color .2s,box-shadow .2s}
+.msg.ok,.msg.er{animation:up .4s both}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69
+MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) */
+.kx-glow{--g:rgb(217,176,255);--gs:rgba(191,123,255,.781);--bc:rgb(100,61,136);display:inline-block;text-decoration:none;border:.25em solid var(--g);padding:1em 3em;color:var(--g);font-size:15px;font-weight:bold;background:var(--bc);border-radius:1em;box-shadow:0 0 1em .25em var(--g),0 0 4em 1em var(--gs),inset 0 0 .75em .25em var(--g);text-shadow:0 0 .5em var(--g);position:relative;transition:all .3s}
+.kx-glow::after{pointer-events:none;content:"";position:absolute;top:120%;left:0;height:100%;width:100%;background:var(--gs);filter:blur(2em);opacity:.7;transform:perspective(1.5em) rotateX(35deg) scale(1,.6)}
+.kx-glow:hover{color:var(--bc);background:var(--g);box-shadow:0 0 1em .25em var(--g),0 0 4em 2em var(--gs),inset 0 0 .75em .25em var(--g)}
+.kx-glow:active{box-shadow:0 0 .6em .25em var(--g),0 0 2.5em 2em var(--gs),inset 0 0 .5em .25em var(--g)}
+.hero .btns{gap:28px;align-items:center}
+/* From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/fuzzy-rabbit-3
+MIT License, Copyright (c) Javierrocadev (Javier Roca) */
+.kx-fz{position:relative;display:inline-block;width:256px;height:64px;padding:12px;text-align:left;background:#262626;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;color:#f9fafb;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:2px;transition:.5s}
+.kx-fz::before,.kx-fz::after{content:"";position:absolute;z-index:10;border-radius:50%;transition:.5s}
+.kx-fz::before{width:48px;height:48px;right:4px;top:4px;background:#8b5cf6;filter:blur(16px)}
+.kx-fz::after{width:80px;height:80px;right:32px;top:12px;background:#fda4af;filter:blur(16px)}
+.kx-fz:hover{border-color:#fda4af;color:#fda4af;text-underline-offset:4px;text-decoration-thickness:2px}
+.kx-fz:hover::before{right:48px;filter:blur(8px);box-shadow:20px 20px 20px 30px #a21caf}.kx-fz:hover::after{right:-32px}
+/* From Uiverse.io by monkey_8812 - https://uiverse.io/monkey_8812/curly-moth-56
+MIT License, Copyright (c) monkey_8812 (Monkey Z) */
+.kx-wrap{justify-self:center;animation:up .6s both}
+.kx-pc{width:200px;height:300px;position:relative;border:1px solid #fff6;border-radius:16px;overflow:hidden;color:#e5e7eb;font-family:ui-monospace,Menlo,monospace}
+.kx-pc .a{position:absolute;inset:0;padding:4px;background:#c084fc}.kx-pc .a div{width:100%;height:100%;border-radius:12px 100px 40px 12px;background:#222}
+.kx-pc .o{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:16px}
+.kx-orb{width:128px;height:128px;border-radius:50%;background:linear-gradient(to top right,#a855f7,#fdba74);animation:kxs 12s linear infinite}@keyframes kxs{to{transform:rotate(360deg)}}
+.kx-pc .t{position:absolute;inset:0;padding:8px;display:flex;justify-content:space-between}
+.kx-pc .l{width:60%;padding:12px 8px 6px;display:flex;flex-direction:column;border-radius:12px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:#f9fafb1a;font-weight:500}
+.kx-pc .l b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}.kx-pc .l small{font-size:11px;color:#9ca3af;margin-top:4px}.kx-pc .l i{margin-top:auto;text-align:center;font-style:normal;font-size:11px;color:#9ca3af}
+.kx-pc .r{height:100%;padding-top:8px;display:flex;flex-direction:column;align-items:flex-end;color:#ffffff80;font-size:10px;line-height:13px}
+.kx-go{margin-top:auto;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:#f9fafb33;border:0;color:#ffffffcc;transition:.3s}.kx-go:hover{background:#f9fafb4d;transform:none;box-shadow:none}.kx-go svg{width:16px;height:16px;pointer-events:none}
+/* From Uiverse.io by Madflows - https://uiverse.io/Madflows/fresh-fireant-15
+MIT License, Copyright (c) Madflows (Folarin Lawal) */
+.kx-tg{position:relative;display:block;width:60px;height:30px;--kl:#d8dbe0;--kd:#28292c;cursor:pointer}
+.kx-cb{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kx-sl{position:absolute;inset:0;border-radius:15px;background:var(--kd);border:2px solid var(--kd);box-shadow:0 0 0 1px var(--bd);transition:.3s;pointer-events:none}
+.kx-cb:checked~.kx-sl{background:var(--kl)}.kx-cb:focus-visible~.kx-sl{outline:2px solid var(--b);outline-offset:2px}
+.kx-sl::before{content:"";position:absolute;top:4px;left:4px;width:15px;height:15px;border-radius:50%;box-shadow:inset 7px -2px 0 0 var(--kl);background:var(--kd);transition:.3s}
+.kx-cb:checked~.kx-sl::before{transform:translateX(30px);box-shadow:none}
+/* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
+MIT License, Copyright (c) Praashoo7 (Prashant) */
+.kx-soc{position:relative;display:inline-flex;isolation:isolate;margin-top:24px;cursor:pointer}
+.kx-back{position:absolute;inset:0;border-radius:10px;background:linear-gradient(270deg,#03a9f4,#cc39a4,#ffb5d2);z-index:-2;box-shadow:inset 0 0 40px 5px #fff;transition:.4s}
+.kx-card{display:flex;align-items:center;justify-content:center;width:60px;height:60px;background:#ffffff98;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid transparent;transition:.4s ease-in-out,.2s background-color ease-in-out;text-decoration:none}
+.kx-card:first-child{border-radius:10px 0 0 10px}.kx-card:nth-child(2){border-radius:0 10px 10px 0}
+.kx-card svg{width:30px;height:30px;opacity:0;transition:.2s ease-in-out}.kx-ig{fill:#cc39a4}.kx-tt{fill:#25f4ee}
+.kx-tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:.7em;font-weight:bold;letter-spacing:.3em;color:#000;pointer-events:none;transition:.4s;z-index:3}
+.kx-soc:hover .kx-back,.kx-soc:hover .kx-tx,.kx-soc:focus-within .kx-back,.kx-soc:focus-within .kx-tx{opacity:0}
+.kx-soc:hover .kx-card,.kx-soc:focus-within .kx-card{margin:.2em;border-radius:10px;box-shadow:0 4px 30px #0000001a;border:1px solid #ffffff4d;background:#ffffff33}
+.kx-soc:hover .kx-card svg,.kx-soc:focus-within .kx-card svg{opacity:1}
+.kx-card:first-child:hover{background:#cc39a4}.kx-card:first-child:hover svg{fill:#fff}.kx-card:nth-child(2):hover{background:#fe2c55}.kx-card:nth-child(2):hover svg{fill:#fff}
+@media(hover:none){.kx-card{margin:.2em;border-radius:10px;border:1px solid #ffffff4d;background:#ffffff33}.kx-card svg{opacity:1}.kx-back,.kx-tx{opacity:0}}
+.kx-ov{position:fixed;inset:0;z-index:40;background:#0009;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.kx-ov.on{opacity:1;visibility:visible}
+.kx-dr{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);z-index:50;background:var(--bg2);border-left:1px solid var(--bd);padding:calc(16px + env(safe-area-inset-top,0px)) 14px 16px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;box-shadow:-20px 0 50px -20px #000a}.kx-dr.on{transform:none;visibility:visible}
+.kx-x{float:right;padding:4px 10px}.kx-hd{text-align:center;padding:28px 0 18px;display:grid;gap:2px}.kx-hd small{color:var(--mu)}
+.kx-lb{font-size:12px;letter-spacing:.08em;color:var(--mu);margin:16px 6px 4px}
+.kx-dr a{display:flex;gap:14px;align-items:center;padding:11px 10px;border-radius:10px;text-decoration:none;color:var(--mu);font-weight:500}.kx-dr a:hover{background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--tx)}
+.kx-glow{--g:rgb(134,239,172);--gs:rgba(34,197,94,.78);--bc:rgb(22,101,52)}
+.kx-fz::before{background:#22c55e}.kx-fz::after{background:#86efac}.kx-fz:hover{border-color:#86efac;color:#86efac}.kx-fz:hover::before{box-shadow:20px 20px 20px 30px #15803d}
+#prj{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.kx-pc{width:100%;max-width:360px;height:430px}.kx-wrap{width:100%;display:flex;justify-content:center}
+.kx-pc .im{position:absolute;left:8%;right:8%;bottom:12%;pointer-events:none;filter:drop-shadow(0 14px 22px #000a)}.kx-pc .im svg{width:100%;display:block}
+.kx-pc .t{align-items:flex-start}.kx-pc .l{align-self:flex-start;height:auto;width:68%;padding:16px 14px 12px}
+.kx-pc .l b{font-size:17px}.kx-pc .l small{font-size:12px;line-height:1.5;color:#c4c8d6;margin-top:6px}.kx-pc .l i{margin-top:10px;text-align:left;color:#86efac}
+.kx-pc .r{font-size:11px;align-items:flex-end;text-align:right}
+/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/wonderful-baboon-62
+MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) */
+.flt button.kx-gb,.flt button.kx-gb.on{display:flex;align-items:center;justify-content:center;background:linear-gradient(144deg,#af40ff,#5b42f3 50%,#00ddeb);border:0;border-radius:8px;box-shadow:rgba(151,65,252,.2) 0 15px 30px -5px;color:#fff;font-size:15px;line-height:1em;padding:3px;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:all .3s}
+.kx-gb span{background:rgb(5,6,45);padding:12px 20px;border-radius:6px;width:100%;transition:300ms}
+.flt button.kx-gb:hover{transform:none;border:0;box-shadow:rgba(151,65,252,.2) 0 15px 30px -5px}
+.kx-gb:hover span,.kx-gb.on span{background:none}.flt button.kx-gb:active{transform:scale(.9)}
+#kxnet{position:fixed;top:0;left:0;z-index:-3;pointer-events:none}.kx-glowbg{position:fixed;inset:0;pointer-events:none;z-index:-2}
+.kx-blur{position:fixed;inset:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:color-mix(in srgb,var(--bg) 45%,transparent);z-index:-1;pointer-events:none}
+#hizmetler,#surec,#fikir{background:transparent!important}
+/* From Uiverse.io by Artahs - https://uiverse.io/Artahs/grumpy-octopus-39
+MIT License, Copyright (c) Artahs (Artahs) */
+.kxc{--kc:#16a34a;position:relative;width:100%;max-width:250px;height:330px;margin:0 auto;background:var(--bg2);border-radius:20px;overflow:hidden;border:1px solid var(--bd);transition:box-shadow .3s,border-color .3s}
+.kx-top{border-radius:20px 20px 0 0;height:65%;transition:height .3s ease;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:48px}
+.kx-bot{border-radius:0 20px 20px 20px;height:35%;transition:height .3s ease;background:var(--kc)}
+.kx-bot::before{content:"";position:absolute;background:transparent;bottom:35%;height:50px;width:calc(100% - 15px);transition:bottom .3s ease;border-bottom-left-radius:20px;box-shadow:0 30px 0 0 var(--kc)}
+.kx-in{padding:13% 14px 0;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+.kx-t{font-weight:700;font-size:18px}.kx-p{font-size:13px;margin:8px 0 0;color:#ecfdf3;line-height:1.45}
+button.kx-sb{margin-top:14px;font-size:13px;color:#fff;background:transparent;border:2px solid #fff;border-radius:15px;padding:6px 14px;transition:background-color .4s,color .4s}
+button.kx-sb:hover{color:#000;background:#fff;transform:none;box-shadow:none;border-color:#fff}
+.kxc:hover,.kxc.up,.kxc:focus-within{box-shadow:0 2px 2px #16a34aa1,0 0 0 1px var(--kc);border-color:var(--kc)}
+.kxc:hover .kx-top,.kxc.up .kx-top,.kxc:focus-within .kx-top{height:35%}
+.kxc:hover .kx-bot,.kxc.up .kx-bot,.kxc:focus-within .kx-bot{height:65%}
+.kxc:hover .kx-bot::before,.kxc.up .kx-bot::before,.kxc:focus-within .kx-bot::before{bottom:65%}
+@media(hover:none){#svc .kx-top{height:35%}#svc .kx-bot{height:65%}#svc .kx-bot::before{bottom:65%}}
+.kxc.rv{transition:opacity .7s ease,transform .7s ease,box-shadow .3s,border-color .3s}
+.hero{padding-bottom:150px}.hero .w{z-index:3}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;z-index:2}
+/* From Uiverse.io by MikeAndrewDesigner - https://uiverse.io/MikeAndrewDesigner/fast-octopus-78
+MIT License, Copyright (c) MikeAndrewDesigner (Mike Andrew) */
+.kxe{position:relative;width:240px;max-width:100%;height:350px;margin:0 auto;border-radius:16px;overflow:hidden;background:#0f1120;box-shadow:0 8px 28px -9px rgba(0,0,0,.45)}
+.kxe .wave{position:absolute;width:540px;height:700px;opacity:.6;left:0;top:0;margin-left:-50%;margin-top:-70%;background:linear-gradient(744deg,#af40ff,#5b42f3 60%,#00ddeb);border-radius:40%;animation:kxwave 3s infinite linear}
+.kxe .wave:nth-child(2),.kxe .wave:nth-child(3){top:210px}.kxe .wave:nth-child(2){animation-duration:4s}.kxe .wave:nth-child(3){animation-duration:5s}
+@keyframes kxwave{to{transform:rotate(360deg)}}
+.kxe .infotop{position:absolute;top:34px;left:0;right:0;padding:0 16px;text-align:center;color:#fff;font-weight:600;display:flex;flex-direction:column;align-items:center}
+.kx-ic{font-size:36px;line-height:1;margin-bottom:10px}.kx-et{font-size:18px}.kx-ep{font-size:13px;font-weight:400;margin:8px 0 0;line-height:1.45;color:#f0eaff}
+.kxe.rv{transition:opacity .7s ease,transform .7s ease}
+/* From Uiverse.io by Thomasfadi - https://uiverse.io/Thomasfadi/fluffy-bullfrog-72
+MIT License, Copyright (c) , kamehame-ha, kamehame-ha (kameHame HA), Thomasfadi */
+.kx-cards{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px 0}
+.kx-cards .kx-r{background:#007e9e}.kx-cards .kx-b{background:#0062ff}.kx-cards .kx-g{background:#18cd5e}
+.kx-cards .kx-fc{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;height:130px;width:130px;padding:8px;border-radius:10px;color:#fff;cursor:pointer;transition:400ms}
+.kx-cards .kx-tip{font-size:1.05em;font-weight:700;margin:0}.kx-cards .kx-st{font-size:.8em;margin:4px 0 0;line-height:1.3}
+.kx-cards .kx-fc:hover,.kx-cards .kx-fc:focus{transform:scale(1.2,1.2);outline:none}
+.kx-cards:hover>.kx-fc:not(:hover),.kx-cards:focus-within>.kx-fc:not(:focus){filter:blur(10px);transform:scale(.9,.9)}
+@media(max-width:480px){.kx-cards .kx-fc{width:100px;height:100px;font-size:14px}}
+/* From Uiverse.io by javierBarroso - https://uiverse.io/javierBarroso/pink-bear-65
+MIT License, Copyright (c) MD Jubayer Hossain - https://uiverse.io/jubayer-10/white-catfish-8, javierBarroso (Javier Barroso) */
+.kxp{width:280px;max-width:100%;margin:0 auto;background:#f5f5f5;color:#1f2230;border-radius:10px;padding:50px 30px;position:relative;overflow:hidden;box-shadow:0 0 10px #4445;cursor:pointer;transition:all .4s ease-in-out}
+.kxp-i,.kxp-h,.kxp-c{position:relative;z-index:5;transition:all .5s}
+.kxp-i{width:40px;height:40px;fill:rgb(139,92,246);margin-bottom:20px;display:block}
+.kxp-h{font-size:20px;font-weight:800;margin:0 0 20px}.kxp-c{margin:0;font-size:15px;line-height:1.55;color:#444}
+.kxp-n{position:absolute;top:-90px;right:-85px;padding:80px 100px 30px 30px;background:rgb(139,92,246);border-radius:100%;z-index:5}
+.kxp-n p{font-size:28px;font-weight:600;color:#fff;margin:20px 0 0}
+.kxp-n::after{content:"";width:50px;height:50px;background:rgb(139,92,246);position:absolute;border-radius:100%;top:50%;right:50%;transition:all .5s;transform:translateX(50%) translateY(-50%);z-index:-1}
+.kxp:hover,.kxp.up{scale:1.02;box-shadow:0 5px 20px #444e}
+.kxp:hover .kxp-n::after,.kxp.up .kxp-n::after{width:900px;height:900px}
+.kxp:hover .kxp-i,.kxp.up .kxp-i{fill:#f5f5f5}.kxp:hover .kxp-h,.kxp:hover .kxp-c,.kxp.up .kxp-h,.kxp.up .kxp-c{color:#f5f5f5}
+.kxp.rv{transition:opacity .7s ease,transform .7s ease,all .4s}
+.kx-svg{width:40px;height:40px;display:block}
+.kx-steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kx-step{position:relative;background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:26px 22px 22px;overflow:hidden}
+.kx-step::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--b),var(--p),#22c55e);transform:scaleX(0);transform-origin:left;transition:transform .8s ease .3s}
+.kx-step.in::before{transform:scaleX(1)}
+.kx-step.rv{transition:opacity .7s ease,transform .7s ease,border-color .3s,box-shadow .3s}
+.kx-step.in:hover{transform:translateY(-6px);border-color:var(--p);box-shadow:0 16px 40px -16px var(--p)}
+.kx-sn{display:block;font-size:44px;font-weight:800;line-height:1;margin-bottom:12px;background:linear-gradient(135deg,var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .3s}.kx-step:hover .kx-sn{transform:scale(1.12);transform-origin:left}
+.kx-step h3{margin:0 0 6px;font-size:19px}.kx-step p{margin:0 0 14px;color:var(--mu);font-size:14px}
+/* From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/plastic-turtle-87
+MIT License, Copyright (c) Javierrocadev (Javier Roca) */
+.kxt{position:relative;width:100%;height:260px;margin:44px 0 14px;background:var(--bg2);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.kxt::before{content:"";position:absolute;top:0;left:0;width:100%;height:90px;border-radius:16px 16px 0 0;background:linear-gradient(to bottom left,#38bdf8,#818cf8,#6d28d9);transition:all .5s}
+.kxt:hover::before{transform:scale(.95);height:100%;border-radius:0 0 16px 16px}
+.kxt-av{width:88px;height:88px;margin-top:28px;border-radius:50%;border:4px solid var(--bg2);background:linear-gradient(135deg,var(--b),var(--p));z-index:10;display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px;transition:all .5s}
+.kxt:hover .kxt-av{transform:translate(-84px,-64px) scale(1.5)}
+.kxt-tx{z-index:10;transition:all .5s;color:var(--tx)}.kxt-tx b{display:block;font-size:22px;font-weight:600}.kxt-tx span{font-size:14px;opacity:.8}
+.kxt:hover .kxt-tx{transform:translateY(-40px);color:#fff}
+.kx-dr .kxt-bt{display:inline-block;padding:4px 16px;background:linear-gradient(90deg,var(--b),var(--p));color:#fff;border-radius:6px;z-index:10;transition:all .5s;text-decoration:none}
+.kx-dr .kxt-bt:hover{transform:scale(1.25);color:#fff;background:linear-gradient(90deg,var(--b),var(--p))}
+.kx-li{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:color .2s}
+.kx-dr{background:radial-gradient(320px 240px at 100% 0,#8b5cf62e,transparent),radial-gradient(280px 220px at 0 100%,#22c55e24,transparent),var(--bg2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-left:1px solid color-mix(in srgb,var(--p) 40%,var(--bd))}
+.kx-dr a:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--b) 18%,transparent),transparent)}.kx-dr a:hover .kx-li{color:var(--p)}
+.kx-ov{background:#0006}
+.kx-dr{background:radial-gradient(320px 240px at 100% 0,#8b5cf633,transparent),radial-gradient(280px 220px at 0 100%,#22c55e1f,transparent),color-mix(in srgb,var(--bg2) 40%,transparent);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border-left:1px solid #ffffff40;box-shadow:-20px 0 60px -20px #000a,inset 1px 0 0 #ffffff26}
+.kxt{background:color-mix(in srgb,var(--bg2) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:#ffffff40}
+.kxt{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--bd);box-shadow:0 10px 30px -14px #0007}
+.kx-dr{background:radial-gradient(320px 240px at 100% 0,#8b5cf633,transparent),radial-gradient(280px 220px at 0 100%,#22c55e1f,transparent),color-mix(in srgb,var(--bg2) 55%,transparent)}
+.kx-dr a{color:var(--tx)}.kx-lb{color:var(--mu)}
+.kxt{background:linear-gradient(180deg,color-mix(in srgb,var(--p) 12%,var(--bg2)),var(--bg2));border-color:color-mix(in srgb,var(--p) 35%,var(--bd))}
+.kxt::before{background:linear-gradient(to bottom left,#22c55e,#8b5cf6 55%,#6d28d9)}
+.kxt-av{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 6px 18px -6px #8b5cf6}
+.kx-dr .kxt-bt,.kx-dr .kxt-bt:hover{background:linear-gradient(90deg,#8b5cf6,#22c55e)}
+.kxt{height:236px}.kxt::before{height:78px}
+.kxt-av{width:76px;height:76px;margin-top:22px;font-size:30px;border-color:color-mix(in srgb,var(--p) 8%,var(--bg2))}.kxt-tx b{font-size:20px}
+@media(hover:none){.kxt:hover::before{transform:none;height:78px;border-radius:16px 16px 0 0}.kxt:hover .kxt-av{transform:none}.kxt:hover .kxt-tx{transform:none;color:var(--tx)}.kx-dr .kxt-bt:hover{transform:none}}
+.kx-tg{width:42px;height:42px;--kg:linear-gradient(135deg,color-mix(in srgb,var(--b) 20%,var(--bg2)),color-mix(in srgb,var(--p) 20%,var(--bg2)))}
+.kx-sl,.kx-cb:checked~.kx-sl{border-radius:12px;background:var(--kg);border:1px solid color-mix(in srgb,var(--p) 45%,var(--bd));box-shadow:none;display:grid;place-items:center;transition:transform .25s,box-shadow .3s,border-color .3s}
+.kx-sl::before,.kx-cb:checked~.kx-sl::before{display:none}
+.kx-tg:hover .kx-sl{transform:translateY(-2px);border-color:var(--p);box-shadow:0 8px 22px -8px var(--p)}
+.kx-sl svg{position:absolute;width:22px;height:22px;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.kx-moon{fill:#c4b5fd}.kx-sun{fill:none;stroke:#fbbf24;stroke-width:2;stroke-linecap:round}.kx-sun circle{fill:#fbbf24}
+.kx-sun{opacity:0;transform:rotate(-90deg) scale(.4)}.kx-cb:checked~.kx-sl .kx-sun{opacity:1;transform:none}
+.kx-cb:checked~.kx-sl .kx-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+#burger{width:42px;height:42px;padding:0;border-radius:12px;display:grid;place-items:center;background:var(--kg,linear-gradient(135deg,color-mix(in srgb,var(--b) 20%,var(--bg2)),color-mix(in srgb,var(--p) 20%,var(--bg2))));border:1px solid color-mix(in srgb,var(--p) 45%,var(--bd));color:var(--tx)}
+#burger:hover{border-color:var(--p);color:var(--p);box-shadow:0 8px 22px -8px var(--p)}
+#burger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#burger .m{transform-box:view-box;transform-origin:4px 12px;transform:scaleX(.7);transition:transform .3s}#burger:hover .m{transform:none}
+/* From Uiverse.io by stlyash - https://uiverse.io/stlyash/chilly-fish-84
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid), stlyash (Yashasvi) */
+.kxs-row{display:flex;flex-direction:row;gap:18px;margin-top:28px}
+.kxs{width:45px;height:45px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;position:relative;isolation:isolate;border-radius:7px;cursor:pointer;transition:all .3s;text-decoration:none}
+.kxs-c{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent;letter-spacing:.8px;border-radius:10px;transition:all .3s;border:1px solid rgba(156,156,156,.466)}
+.kxs-c svg{height:1.5em;fill:#fff}
+.kxs-bg{position:absolute;width:100%;height:100%;z-index:-1;border-radius:10px;pointer-events:none;transition:all .3s}
+.kxs-ig .kxs-bg{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);border-radius:9px}
+.kxs-tt .kxs-bg{background:linear-gradient(45deg,#25f4ee,#fe2c55)}
+.kxs:hover .kxs-bg,.kxs:focus-visible .kxs-bg{transform:rotate(35deg);transform-origin:bottom}
+.kxs:hover .kxs-c,.kxs:focus-visible .kxs-c{background:rgba(156,156,156,.466);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.kxs:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.kxs-x .kxs-bg{background:linear-gradient(45deg,#5a5a5a,#111)}.kxs-fb .kxs-bg{background:#1877f2}.kxs-in .kxs-bg{background:#0a66c2}
+.kxs-row{flex-wrap:wrap}.kx-li.f{fill:currentColor;stroke:none}
+.kx-faq{max-width:760px}.kx-faq details{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:10px;transition:border-color .3s}
+.kx-faq details[open],.kx-faq details:hover{border-color:var(--p)}
+.kx-faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.kx-faq summary::-webkit-details-marker{display:none}
+.kx-faq summary::after{content:"+";color:var(--p);font-size:20px;line-height:1}.kx-faq details[open] summary::after{content:"−"}
+.kx-faq details p{margin:10px 0 0;color:var(--mu);font-size:15px}
+.kx-fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}.kx-fl button{background:none;border:0;padding:4px 0;color:var(--mu);text-decoration:underline;font-size:13px;border-radius:4px}.kx-fl button:hover{transform:none;box-shadow:none;color:var(--tx)}
+.kx-team{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;max-width:720px}.kx-tav{flex:none;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--p));display:grid;place-items:center;color:#fff;font-weight:800;font-size:28px}.kx-team>div:last-child{flex:1;min-width:220px}
+#fikir form,#iletisim form,#yorumlar form{max-width:720px;background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--bd);border-radius:22px;padding:26px;gap:18px;box-shadow:0 24px 60px -36px #000;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#fikir form label,#iletisim form label,#yorumlar form label{font-size:13px;font-weight:600;letter-spacing:.02em;gap:7px}
+#fikir input,#fikir select,#fikir textarea,#iletisim input,#iletisim textarea,#yorumlar input,#yorumlar select,#yorumlar textarea{padding:14px 15px;border-radius:12px;background:color-mix(in srgb,var(--bg) 75%,var(--bg2))}
+select{-webkit-appearance:none;appearance:none;padding-right:42px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa0b4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+#fikir form .note{margin:0;font-size:13px}#fikir form button.pri,#iletisim form button.pri,#yorumlar form button.pri{padding:15px;font-size:16px;font-weight:700;border-radius:14px;box-shadow:0 14px 32px -12px var(--p)}
+@media(min-width:720px){#fikir form{grid-template-columns:1fr 1fr}#fikir form>label:has(textarea),#fikir form>.note,#fikir form>button,#fikir form>.msg{grid-column:1/-1}}
+.kx-acc{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--p) 45%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--b) 20%,var(--bg2)),color-mix(in srgb,var(--p) 20%,var(--bg2)));color:var(--tx);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:.25s}
+.kx-acc:hover{border-color:var(--p);box-shadow:0 8px 22px -8px var(--p);transform:translateY(-1px)}.kx-acc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:560px){.kx-acc{width:42px;padding:0;justify-content:center}.kx-acc span{display:none}}
+.kxa{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.kxa.on{opacity:1;visibility:visible}
+.kxa-bg{position:absolute;inset:0;background:#05060a8c;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.kxa-wrap{position:relative;width:min(400px,100%);perspective:900px;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.kxa.on .kxa-wrap{transform:none}
+.kxa-o1,.kxa-o2{position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:none}
+.kxa-o1{top:-46px;left:-52px;background:linear-gradient(135deg,#1d4ed8,#38bdf8);animation:kxo 9s ease-in-out infinite}.kxa-o2{bottom:-46px;right:-52px;background:linear-gradient(135deg,#22c55e,#8b5cf6);animation:kxo 11s ease-in-out infinite reverse}
+@keyframes kxo{50%{transform:translate(18px,14px) scale(1.08)}}
+.kxa-card{position:relative;padding:26px 24px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 30px 70px -30px #000;color:#fff;transition:transform .18s ease-in,opacity .18s}
+.kxa-card.fo{transform:rotateY(90deg);opacity:0}.kxa-card.fi{animation:kxfi .26s ease-out}@keyframes kxfi{from{transform:rotateY(-90deg);opacity:0}}
+.kxa-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;margin:6px 0 14px}
+.kxa-tabs button{position:relative;z-index:1;background:none;border:0;color:#ffffffb3;padding:10px;box-shadow:none!important;transform:none!important}.kxa-tabs button.on{color:#fff;font-weight:700}
+.kxa-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:linear-gradient(90deg,var(--b),var(--p));transition:transform .35s cubic-bezier(.2,.8,.2,1)}.kxa[data-m=up] .kxa-pill{transform:translateX(100%)}
+#kxaT{margin:0 0 14px;font-size:22px;text-align:center;color:#fff}
+#kxaF{display:flex;flex-direction:column;gap:0;max-width:none}#kxaF label{display:grid;gap:6px;color:#ffffffcc;font-size:13px;font-weight:600;margin-bottom:12px}
+.kxa input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:13px 14px}.kxa input::placeholder{color:#ffffff80}
+.kxa-n{max-height:0;opacity:0;overflow:hidden;margin-bottom:0!important;transition:max-height .35s,opacity .3s,margin .35s}.kxa[data-m=up] .kxa-n{max-height:96px;opacity:1;margin-bottom:12px!important}
+#kxaGo{width:100%;margin-top:4px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--b),var(--p));color:#fff;font-weight:700;box-shadow:0 12px 28px -12px var(--p)}
+#kxaFg{display:block;text-align:center;margin-top:12px;color:#bbf7d0;font-size:13px}
+.kxa-or{display:flex;align-items:center;gap:10px;margin:16px 0;color:#ffffffa0;font-size:12px}.kxa-or::before,.kxa-or::after{content:"";flex:1;height:1px;background:#ffffff30}
+.kxa-g{width:100%;display:flex;gap:10px;justify-content:center;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:12px}
+.kxa-x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff}
+</style></head>
+<body>
+<canvas id="kxnet" aria-hidden="true"></canvas><div class="kx-glowbg" id="kxglow"></div><div class="kx-blur"></div>
+<nav><div class="w"><a class="logo" href="#top">KALVEX</a>
+<div class="links" id="links"><a href="#hakkimizda">Hakkımızda</a><a href="#ekip">Ekip</a><a href="#hizmetler">Hizmetler</a><a href="#projeler">Projeler</a><a href="#surec">Süreç</a><a href="#yorumlar">Yorumlar</a><a href="#fikir">Proje Fikri</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></div>
+<div class="row" style="align-items:center"><a class="kx-acc" id="accBtn" href="account.html" aria-label="Giriş yap / Kayıt ol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Giriş / Kayıt</span></a><label class="kx-tg" aria-label="Açık / koyu tema"><input type="checkbox" id="theme" class="kx-cb"><span class="kx-sl"><svg class="kx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="kx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></label><button id="burger" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path class="m" d="M4 12h16"/><path d="M4 17h16"/></svg></button></div></div></nav>
+<main id="top">
+<header class="hero"><div class="orb o1"></div><div class="orb o2"></div><div class="w"><h1>Fikirlerinizi <span class="logo" style="letter-spacing:0">Gerçeğe</span> Dönüştürüyoruz.</h1>
+<p>Kalvex olarak fikirlerinizi modern yazılım çözümlerine dönüştürüyor, geleceği bugünden inşa ediyoruz.</p>
+<div class="btns"><a class="kx-glow" href="#fikir">Projeni Anlat</a><a class="kx-fz" href="#projeler">Projelerimizi Keşfet</a></div></div></header>
+
+<section id="hakkimizda"><div class="w"><h2>Hakkımızda</h2><p class="sub">Teknolojiyle düşün, geleceği Kalvex ile inşa et.</p>
+<div class="g"><div class="kxp kx-ab"><div class="kxp-n"><p>01</p></div><svg class="kxp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5C21.3 7.6 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><p class="kxp-h">Vizyon</p><p class="kxp-c">Fikri olan herkesin profesyonel, ölçeklenebilir yazılıma ulaşabildiği bir teknoloji ortağı olmak.</p></div>
+<div class="kxp kx-ab"><div class="kxp-n"><p>02</p></div><svg class="kxp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><p class="kxp-h">Şeffaflık</p><p class="kxp-c">Süreç, kapsam ve maliyet konusunda açık iletişim.</p></div>
+<div class="kxp kx-ab"><div class="kxp-n"><p>03</p></div><svg class="kxp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><p class="kxp-h">Kalite</p><p class="kxp-c">Sürdürülebilir kod, güvenlik ve erişilebilirlik ilk günden tasarımın parçası.</p></div></div></div></section>
+
+<section id="ekip"><div class="w"><h2>Ekibimiz</h2><p class="sub">KALVEX'in arkasındaki isim.</p>
+<div class="c kx-team"><div class="kx-tav" aria-hidden="true">K</div><div><h3>Kava_sn</h3><p style="margin:0 0 8px"><b>Kurucu &amp; Geliştirici</b> <small>| Founder &amp; Developer</small></p><p>KALVEX'in kurucusu ve geliştiricisidir. Modern yazılım çözümleri geliştirmek, yenilikçi dijital projeler üretmek ve teknoloji alanında özgün fikirleri hayata geçirmek amacıyla çalışmalarını sürdürmektedir.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Dart</span></div></div></div></section>
+<section id="hizmetler" style="background:var(--bg2)"><div class="w"><h2>Hizmetlerimiz</h2><p class="sub">Karta dokunarak ayrıntıları görün.</p><div class="g" id="svc"></div></div></section>
+
+<section id="projeler"><div class="w"><h2>Projelerimiz</h2><p class="sub">Öne çıkan örnek çalışmalar.</p>
+
+<div class="flt" id="flt"></div><div class="g" id="prj"></div></div></section>
+
+<section id="surec" style="background:var(--bg2)"><div class="w"><h2>Çalışma Sürecimiz</h2><p class="sub">Fikirden yayına dört adım.</p>
+<ol class="kx-steps"><li class="kx-step"><span class="kx-sn">01</span><h3>Keşif</h3><p>İhtiyaçlarınızı, hedef kitlenizi ve kapsamı birlikte netleştirir, net bir yol haritası çıkarırız.</p><span class="tag">Analiz</span><span class="tag">Kapsam</span><span class="tag">Takvim</span></li><li class="kx-step"><span class="kx-sn">02</span><h3>Tasarım</h3><p>Prototip ve arayüz tasarımını sizinle paylaşır, onayınızla ilerleriz.</p><span class="tag">Prototip</span><span class="tag">UI/UX</span><span class="tag">Onay</span></li><li class="kx-step"><span class="kx-sn">03</span><h3>Geliştirme</h3><p>Aşamalı geliştirme yapar, her aşamayı test eder ve düzenli ilerleme gösteririz.</p><span class="tag">Kodlama</span><span class="tag">Test</span><span class="tag">Geri bildirim</span></li><li class="kx-step"><span class="kx-sn">04</span><h3>Yayın &amp; Destek</h3><p>Projeyi yayına alır, sonrasında izler ve sürekli iyileştirmeye devam ederiz.</p><span class="tag">Yayın</span><span class="tag">İzleme</span><span class="tag">Destek</span></li></ol></div></section>
+
+<section id="yorumlar"><div class="w"><h2>Müşteri Yorumları</h2><p class="sub">Yeni yorumlar yönetici onayından sonra yayınlanır.</p>
+<div class="g" id="rev"></div>
+<div class="note" style="margin-top:20px">Örnek yorum <b>demo</b> olarak işaretlidir; gerçek müşteri yorumu değildir.</div>
+<h3>Yorum Bırak</h3>
+<form id="fRev"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Adınız<input name="name" required maxlength="60"></label>
+<label>Puan<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Yorumunuz<textarea name="text" rows="3" required maxlength="600"></textarea></label>
+<button class="pri">Yorumu Gönder</button><div class="msg" id="mRev" role="status"></div></form></div></section>
+
+<section id="fikir" style="background:var(--bg2)"><div class="w"><h2>Proje Fikrini Gönder</h2><p class="sub">Fikrinizi anlatın, size dönüş yapalım.</p>
+<form id="fIdea"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Ad ve soyad<input name="name" required maxlength="80"></label>
+<label>E-posta<input name="email" type="email" required></label>
+<label>Telefon (isteğe bağlı)<input name="phone" type="tel" maxlength="25"></label>
+<label>Proje adı<input name="title" required maxlength="100"></label>
+<label>Kategori<select name="cat"><option>Web uygulaması</option><option>Mobil uygulama</option><option>Yapay zekâ</option><option>Otomasyon</option><option>Özel yazılım</option></select></label>
+<label>Fikrin detaylı açıklaması<textarea name="desc" rows="6" required minlength="30" maxlength="3000"></textarea></label>
+<label>Tahmini bütçe (isteğe bağlı)<select name="budget"><option value="">Belirtmek istemiyorum</option><option>0 – 10.000 ₺</option><option>10.000 – 50.000 ₺</option><option>50.000 – 150.000 ₺</option><option>150.000 ₺ ve üzeri</option></select></label>
+<label>Tahmini teslim süresi (isteğe bağlı)<select name="deadline"><option value="">Belirtmek istemiyorum</option><option>1 ay içinde</option><option>1 – 3 ay</option><option>3 – 6 ay</option><option>6 ay ve üzeri</option></select></label>
+<p class="note" style="margin:0">Dosya/görsel ekleme bu sürümde etkin değildir; dosyalarınızı e-posta ile iletebilirsiniz.</p><p class="note" style="margin:0">Başvurunuzu hesabınızdan takip etmek için önce <a href="account.html">giriş yapın veya kayıt olun</a>.</p>
+<button class="pri">Proje Fikrini Gönder</button><div class="msg" id="mIdea" role="status"></div></form></div></section>
+
+<section id="referanslar"><div class="w"><h2>Referanslarımız</h2><p class="sub">Şeffaflık bizim için önemli.</p>
+<div class="c" style="max-width:720px"><p>Şu anda yayınlanabilecek doğrulanmış müşteri referansı bulunmamaktadır.</p><p>KALVEX, gelecekte tamamlanan projeler, iş birlikleri ve gerçek müşteri geri bildirimleriyle bu bölümü güncellemeyi hedeflemektedir.</p></div></div></section>
+<section id="sss"><div class="w kx-faq"><h2>Sık Sorulan Sorular</h2><p class="sub">Aklınıza takılanlar için kısa yanıtlar.</p>
+<details><summary>Proje fikrimi nasıl iletebilirim?</summary><p>Proje Fikri bölümündeki formu doldurmanız yeterli. Gönderimden sonra size bir başvuru takip numarası gösterilir.</p></details>
+<details><summary>Bir proje ne kadar sürer, ne kadar tutar?</summary><p>Süre ve maliyet kapsama göre değişir. Formdaki bütçe ve teslim süresi alanları bize fikir verir, ayrıntıları birlikte netleştiririz.</p></details>
+<details><summary>Başvurumdan sonra ne olur?</summary><p>Başvurunuzu inceler ve e-posta adresinizden size dönüş yaparız.</p></details>
+<details><summary>Yayından sonra destek var mı?</summary><p>Evet. Yayın sonrasında izleme ve iyileştirme sürecimizin bir parçasıdır.</p></details>
+<details><summary>Bilgilerim güvende mi?</summary><p>Formlara yazdığınız bilgiler yalnızca talebinizi değerlendirmek için kullanılır. Ayrıntılar için sayfa altındaki Gizlilik Politikası ve KVKK metnine bakabilirsiniz.</p></details>
+<details><summary>Size nasıl ulaşabilirim?</summary><p>nebokava@gmail.com adresine yazabilir veya İletişim bölümündeki formu ve sosyal medya hesaplarımızı kullanabilirsiniz.</p></details></div></section>
+<section id="iletisim"><div class="w"><h2>İletişim</h2><p class="sub">E-posta: <a href="mailto:nebokava@gmail.com">nebokava@gmail.com</a></p>
+<form id="fMsg"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Adınız<input name="name" required maxlength="80"></label><label>E-posta<input name="email" type="email" required></label>
+<label>Mesajınız<textarea name="text" rows="5" required maxlength="2000"></textarea></label>
+<button class="pri">Mesaj Gönder</button><div class="msg" id="mMsg" role="status"></div></form>
+<div class="kxs-row"><a class="kxs kxs-ig" href="https://www.instagram.com/kava_sn" target="_blank" rel="noopener noreferrer" aria-label="Instagram @kava_sn"><span class="kxs-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></span><span class="kxs-bg"></span></a><a class="kxs kxs-tt" href="https://www.tiktok.com/@kava__sn" target="_blank" rel="noopener noreferrer" aria-label="TikTok @kava__sn"><span class="kxs-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="kxs-bg"></span></a><a class="kxs kxs-x" href="https://x.com/kava_ksn" target="_blank" rel="noopener noreferrer" aria-label="X @kava_ksn"><span class="kxs-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></span><span class="kxs-bg"></span></a><a class="kxs kxs-fb" href="https://www.facebook.com/share/1DWiHHgaKr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span class="kxs-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></span><span class="kxs-bg"></span></a><a class="kxs kxs-in" href="https://www.linkedin.com/in/kava-nebo-10357a3ba" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="kxs-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></span><span class="kxs-bg"></span></a></div></div></section>
+
+
+</main>
+<footer><div class="w">© 2026 KALVEX · nebokava@gmail.com<div class="kx-fl"><button data-l="g">Gizlilik Politikası</button><button data-l="k">KVKK Aydınlatma</button><button data-l="c">Çerez Politikası</button><button data-l="u">Kullanım Koşulları</button></div></div></footer>
+<div class="kx-ov" id="ov"></div>
+<aside class="kx-dr" id="drw" aria-hidden="true" aria-label="Site menüsü"><button class="kx-x" id="drX" aria-label="Menüyü kapat">✕</button>
+<div class="kxt"><div class="kxt-av">K</div><div class="kxt-tx"><b>Kalvex</b><span>Yazılım &amp; Teknoloji</span></div><a class="kxt-bt" href="#fikir">Projeni Anlat</a></div>
+<p class="kx-lb">SAYFALAR</p><a href="#hakkimizda"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6'/></svg> Hakkımızda</a><a href="#ekip"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4-6 8-6s7 2 8 6'/></svg> Ekibimiz</a><a href="#hizmetler"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg> Hizmetler</a><a href="#projeler"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/></svg> Projeler</a><a href="#surec"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><circle cx='6' cy='6' r='2.5'/><circle cx='18' cy='18' r='2.5'/><path d='M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5'/></svg> Süreç</a><a href="#yorumlar"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/></svg> Yorumlar</a><a href="#referanslar"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 12l2 2 4-4'/><circle cx='12' cy='12' r='9'/></svg> Referanslar</a><a href="#fikir"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/></svg> Proje Fikri</a><a href="#iletisim"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 7l9 6 9-6'/></svg> İletişim</a><a href="#sss"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01'/></svg> SSS</a><a href="account.html"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M4 21c1-4 4-6 8-6s7 2 8 6'/></svg> Giriş / Kayıt</a>
+<p class="kx-lb">SOSYAL MEDYA</p><a href="https://www.instagram.com/kava_sn" target="_blank" rel="noopener noreferrer"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='.8'/></svg> Instagram</a><a href="https://www.tiktok.com/@kava__sn" target="_blank" rel="noopener noreferrer"><svg class='kx-li' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5'/></svg> TikTok</a><a href="https://x.com/kava_ksn" target="_blank" rel="noopener noreferrer"><svg class='kx-li f' viewBox='0 0 512 512' aria-hidden='true'><path d='M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z'/></svg> X</a><a href="https://www.facebook.com/share/1DWiHHgaKr/" target="_blank" rel="noopener noreferrer"><svg class='kx-li f' viewBox='0 0 320 512' aria-hidden='true'><path d='M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z'/></svg> Facebook</a><a href="https://www.linkedin.com/in/kava-nebo-10357a3ba" target="_blank" rel="noopener noreferrer"><svg class='kx-li f' viewBox='0 0 448 512' aria-hidden='true'><path d='M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z'/></svg> LinkedIn</a></aside>
+<div class="kxa" id="kxa" data-m="in" aria-hidden="true"><div class="kxa-bg"></div>
+<div class="kxa-wrap" role="dialog" aria-modal="true" aria-labelledby="kxaT"><i class="kxa-o1"></i><i class="kxa-o2"></i>
+<div class="kxa-card"><button class="kxa-x" id="kxaX" aria-label="Kapat">✕</button>
+<div class="kxa-tabs"><button type="button" data-m="in" class="on">Giriş</button><button type="button" data-m="up">Kayıt ol</button><span class="kxa-pill"></span></div>
+<h3 id="kxaT">Giriş Yap</h3><div id="kxaMsg" class="msg" role="status"></div>
+<form id="kxaF" novalidate><label class="kxa-n">Ad Soyad<input id="kxaName" maxlength="80" autocomplete="name" placeholder="Adınız Soyadınız"></label><label>E-posta<input id="kxaE" type="email" required autocomplete="email" placeholder="ornek@mail.com"></label><label>Şifre<input id="kxaP" type="password" minlength="8" required autocomplete="current-password" placeholder="En az 8 karakter"></label><button id="kxaGo">Giriş yap</button></form>
+<a href="#" id="kxaFg">Şifremi unuttum</a><div class="kxa-or"><span>veya</span></div><button type="button" class="kxa-g" id="kxaG"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.63H1.27a12 12 0 0 0 0 10.74l4-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.63l4 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg> Google ile devam et</button></div></div></div>
+<dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><p><button id="dC">Kapat</button></p></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let T='dark';try{T=localStorage.getItem('kt')||T}catch(e){}document.documentElement.dataset.theme=T;
+const th=$('#theme');th.checked=T==='light';th.onchange=()=>{T=th.checked?'light':'dark';document.documentElement.dataset.theme=T;try{localStorage.setItem('kt',T)}catch(e){}};
+const od=o=>{$('#drw').classList.toggle('on',o);$('#ov').classList.toggle('on',o);$('#drw').setAttribute('aria-hidden',!o);$('#burger').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('#drX').focus()};
+$('#burger').onclick=()=>od(true);$('#ov').onclick=$('#drX').onclick=()=>od(false);$('#drw').onclick=e=>{if(e.target.closest('a'))od(false)};addEventListener('keydown',e=>{if(e.key==='Escape')od(false)});
+const S=[['Web sitesi geliştirme','Hızlı, SEO uyumlu, erişilebilir kurumsal siteler ve web uygulamaları.'],['Mobil uygulama geliştirme','iOS ve Android için performanslı uygulamalar.'],['Özel yazılım geliştirme','İş süreçlerinize özel, ölçeklenebilir sistemler.'],['Yapay zekâ entegrasyonları','Sohbet botları, belge analizi ve akıllı asistanlar.'],['Otomasyon sistemleri','Tekrarlayan işleri otomatikleştiren iş akışları.'],['UI/UX tasarımı','Kullanıcı araştırması, prototip ve tasarım sistemleri.'],['Yazılım danışmanlığı','Mimari, teknoloji seçimi ve kod incelemesi.']];
+const KS="<svg class='kx-svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>";
+const KI=[KS+"<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'/></svg>",KS+"<rect x='7' y='2.5' width='10' height='19' rx='2.5'/><path d='M11 18.5h2'/></svg>",KS+"<path d='M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/></svg>",KS+"<rect x='6' y='6' width='12' height='12' rx='2'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 12h4'/></svg>",KS+"<path d='M20 11a8 8 0 0 0-14.5-3.5M4 4v4h4M4 13a8 8 0 0 0 14.5 3.5M20 20v-4h-4'/></svg>",KS+"<path d='M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6'/><circle cx='11' cy='11' r='2'/></svg>",KS+"<path d='M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z'/></svg>"];
+const kxe=(s,i)=>`<div class="kxe playing"><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="infotop"><span class="kx-ic">${KI[i]}</span><span class="kx-et">${s[0]}</span><p class="kx-ep">${s[1]}</p><button class="kx-sb" data-s="${i}">Ayrıntılar</button></div></div>`;
+$('#svc').innerHTML=S.map((s,i)=>kxe(s,i)||`<div class="kxc"><div class="kx-top"><span>${['🌐','📱','⚙️','🤖','🔄','🎨','💬'][i]}</span></div><div class="kx-bot"><div class="kx-in"><span class="kx-t">${s[0]}</span><p class="kx-p">${s[1]}</p><button class="kx-sb" data-s="${i}">Ayrıntılar</button></div></div></div>`).join('');
+$('#svc').onclick=e=>{const i=e.target.dataset.s;if(i!=null)dlg(S[i][0],`<p>${S[i][1]}</p><p>Kapsam ve takvimi birlikte belirleyelim.</p><p><a class="btn pri" href="#fikir" onclick="$('#dlg').close()">Teklif İste</a></p>`)};
+let P=[["KALVEX", "Teknoloji Platformu", "Modern yazılım çözümleri, dijital ürünler ve yenilikçi projeler geliştirmek için kurulmuş teknoloji platformu.", [], null, "Geliştirme aşamasında", "KALVEX, modern yazılım çözümleri, dijital ürünler ve yenilikçi projeler geliştirmek amacıyla kurulmuş bir teknoloji platformudur. Web geliştirme, yazılım üretimi ve dijital çözümler üzerine çalışmalar yürütmektedir."], ["DRKSN", "Web Platformu", "Modern web teknolojileriyle geliştirilen, hızlı, erişilebilir ve geliştirilebilir bir dijital platform.", ["HTML", "CSS", "JavaScript"], null, "Geliştirme aşamasında", "DRKSN, modern web teknolojileri kullanılarak geliştirilen bir dijital platform projesidir. Kullanıcı dostu arayüzü, modern tasarım anlayışı ve işlevsel yapısıyla dijital dünyada farklı bir deneyim sunmayı hedeflemektedir. Projenin temel amacı, modern web teknolojilerinin gücünü kullanarak erişilebilir, hızlı ve geliştirilebilir bir platform oluşturmaktır."], ["İslam Yoldaşı", "Eğitim Platformu", "Kur'an, sure, ayet ve hadis içeriklerini tek yerde toplamayı hedefleyen dijital eğitim projesi.", [], null, "Geliştirme aşamasında", "İslam Yoldaşı, kullanıcıların İslam dinini daha iyi tanımalarına ve dini bilgilerini geliştirmelerine yardımcı olmak amacıyla tasarlanan dijital bir eğitim projesidir. Kur'an-ı Kerim, sureler, ayetler, hadisler ve temel dini bilgiler gibi içerikleri tek bir platformda bir araya getirmeyi hedeflemektedir. Planlanan özellikler: Kur'an ve sure içerikleri, ayet ve meal görüntüleme, hadis ve dini bilgiler bölümü, İslami eğitim içerikleri, Kur'an okuma ve ezber çalışmalarına yardımcı araçlar, sade ve kullanıcı dostu arayüz. Kullanılması planlanan teknolojiler: HTML, CSS, JavaScript, XML."], ["Zeronova", "Kişisel Proje", "Web geliştirme alanında oluşturulan, farklı dijital fikirleri hayata geçirmeyi amaçlayan kişisel proje.", [], null, "Kişisel proje", "Zeronova, web geliştirme alanında oluşturulan kişisel projelerden biridir. Modern web teknolojileri kullanılarak geliştirilen bu proje, farklı dijital fikirlerin hayata geçirilmesine yönelik çalışmaların bir parçasıdır."], ["Diğer Kişisel Projeler", "Kişisel Proje", "Farklı teknolojiler ve dillerle geliştirilen deneysel çalışmalar ve yeni dijital ürün fikirleri.", [], null, "Geliştirme aşamasında", "Farklı teknolojiler ve yazılım dilleri kullanılarak geliştirilen kişisel projeleri kapsamaktadır. Yeni fikirler, deneysel çalışmalar ve dijital ürün geliştirme süreçleri bu başlık altında yer almaktadır."]];
+const KC={'Teknoloji Platformu':'Özel Yazılım','Web Platformu':'Web','Eğitim Platformu':'Web','Kişisel Proje':'Özel Yazılım'};
+const kxCard0=(p,i)=>`<div class="kx-wrap"><div class="kx-pc"><div class="a"><div></div></div><div class="o"><div class="kx-orb"></div></div><div class="t"><div class="l"><b>${p[0]}</b><small>${p[1]}</small><i>DEMO</i></div><div class="r"><span>ÖRNEK</span><span>proje</span><button class="kx-go" data-p="${i}" aria-label="${p[0]} detaylarını gör"><svg viewBox="0 0 12 12"><path d="M4.646 2.146a.5.5 0 0 0 0 .708L7.793 6L4.646 9.146a.5.5 0 1 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0z" fill="currentColor"/></svg></button></div></div></div></div>`;
+const kxImg={'Web':`<svg viewBox='0 0 200 150'><rect x='6' y='8' width='188' height='134' rx='10' fill='#1b2030' stroke='#8b5cf6' stroke-width='2'/><rect x='6' y='8' width='188' height='18' rx='10' fill='#2b3350'/><circle cx='20' cy='17' r='3' fill='#22c55e'/><circle cx='31' cy='17' r='3' fill='#a78bfa'/><rect x='16' y='36' width='52' height='38' rx='6' fill='#7c3aed'/><rect x='74' y='36' width='52' height='38' rx='6' fill='#22c55e'/><rect x='132' y='36' width='52' height='38' rx='6' fill='#38bdf8'/><path d='M16 128l30-26 26 14 32-34 30 18 44-30' fill='none' stroke='#86efac' stroke-width='3' stroke-linecap='round'/></svg>`,
+'Mobil':`<svg viewBox='0 0 200 200'><g transform='rotate(-10 100 100)'><rect x='52' y='6' width='96' height='188' rx='18' fill='#1b2030' stroke='#a78bfa' stroke-width='3'/><rect x='60' y='22' width='80' height='26' rx='8' fill='#6d4aff'/><rect x='60' y='54' width='80' height='66' rx='8' fill='#f3f4f8'/><circle cx='100' cy='88' r='11' fill='#22c55e'/><g fill='#c7cbe0'><circle cx='76' cy='72' r='4'/><circle cx='92' cy='72' r='4'/><circle cx='108' cy='72' r='4'/><circle cx='124' cy='72' r='4'/><circle cx='76' cy='104' r='4'/><circle cx='124' cy='104' r='4'/></g><rect x='60' y='128' width='80' height='24' rx='8' fill='#e5e7f3'/><rect x='60' y='158' width='80' height='24' rx='8' fill='#e5e7f3'/></g></svg>`,
+'Yapay Zekâ':`<svg viewBox='0 0 200 160'><path d='M30 40L100 80M30 120L100 80M170 40L100 80M170 120L100 80M30 40V120M170 40V120' stroke='#86efac' stroke-width='2' opacity='.8'/><circle cx='100' cy='80' r='26' fill='#22c55e'/><text x='100' y='88' text-anchor='middle' font-size='22' font-weight='bold' fill='#06210f' font-family='sans-serif'>AI</text><g fill='#a78bfa'><circle cx='30' cy='40' r='12'/><circle cx='30' cy='120' r='12'/><circle cx='170' cy='40' r='12'/><circle cx='170' cy='120' r='12'/></g></svg>`,
+'Otomasyon':`<svg viewBox='0 0 200 120'><g fill='#1b2030' stroke='#8b5cf6' stroke-width='2'><rect x='6' y='38' width='48' height='44' rx='10'/><rect x='76' y='38' width='48' height='44' rx='10'/><rect x='146' y='38' width='48' height='44' rx='10'/></g><path d='M56 60h18M126 60h18M68 54l6 6-6 6M138 54l6 6-6 6' stroke='#22c55e' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='100' cy='60' r='9' fill='none' stroke='#86efac' stroke-width='4' stroke-dasharray='5 4'/><circle cx='30' cy='60' r='8' fill='#a78bfa'/><circle cx='170' cy='60' r='8' fill='#22c55e'/></svg>`,
+'Özel Yazılım':`<svg viewBox='0 0 200 150'><rect x='6' y='8' width='188' height='134' rx='10' fill='#10131c' stroke='#22c55e' stroke-width='2'/><rect x='6' y='8' width='188' height='18' rx='10' fill='#1f2433'/><g stroke-width='6' stroke-linecap='round'><path d='M20 44h50' stroke='#a78bfa'/><path d='M76 44h40' stroke='#86efac'/><path d='M30 62h60' stroke='#38bdf8'/><path d='M96 62h34' stroke='#a78bfa'/><path d='M30 80h30' stroke='#86efac'/><path d='M66 80h70' stroke='#6b7280'/><path d='M30 98h54' stroke='#38bdf8'/><path d='M20 116h40' stroke='#a78bfa'/></g></svg>`};
+const kxCard=(p,i)=>`<div class="kx-wrap"><div class="kx-pc"><div class="a"><div></div></div><div class="im">${kxImg[KC[p[1]]||p[1]]||''}</div><div class="t"><div class="l"><b>${p[0]}</b><small>${p[2]}</small><i>${[p[5],...p[3]].filter(Boolean).join(' · ')}</i></div><div class="r"><span>${p[1]}</span><button class="kx-go" data-p="${i}" aria-label="${p[0]} detaylarını gör"><svg viewBox="0 0 12 12"><path d="M4.646 2.146a.5.5 0 0 0 0 .708L7.793 6L4.646 9.146a.5.5 0 1 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0z" fill="currentColor"/></svg></button></div></div></div></div>`;
+let cat='Tümü';let cats=['Tümü',...new Set(P.map(p=>p[1]))];
+function rp(){$('#flt').innerHTML=cats.map(c=>`<button class="kx-gb ${c===cat?'on':''}" data-c="${c}"><span>${c}</span></button>`).join('');
+$('#prj').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat==='Tümü'||p[1]===cat).map(([p,i])=>kxCard(p,i)||`<div class="c"><div style="height:110px;border-radius:10px;margin-bottom:12px;background:linear-gradient(135deg,var(--b),var(--p));opacity:.8"></div><span class="demo">DEMO / ÖRNEK PROJE</span><h3>${p[0]}</h3><p>${p[2]}</p><div>${p[3].map(t=>`<span class="tag">${t}</span>`).join('')}</div><span class="tag">${p[1]}</span><br><button data-p="${i}">Detayları Gör</button></div>`).join('')}
+rp();$('#flt').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;rp()}};
+$('#prj').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=P[b.dataset.p],r=p[4]||{};dlg(p[0],(p[5]?'<p><b>Durum:</b> '+esc(p[5])+'</p>':'')+'<p>'+esc(p[6]||p[2])+'</p>'+(p[3].length?'<p><b>Teknolojiler:</b> '+p[3].map(esc).join(', ')+'</p>':'')+(r.demo_url?'<p><a href="'+esc(r.demo_url)+'" target="_blank" rel="noopener">Canlı demo</a></p>':'')+(r.github_url?'<p><a href="'+esc(r.github_url)+'" target="_blank" rel="noopener">GitHub</a></p>':''))};
+function dlg(t,h){$('#dT').textContent=t;$('#dB').innerHTML=h;$('#dlg').showModal()}$('#dC').onclick=()=>$('#dlg').close();
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+let db=null,uid=null,isOwner=false,pub=[];
+function rr(){$('#rev').innerHTML=`<div class="c"><span class="demo">DEMO YORUM</span><div class="st">${stars(5)}</div><p>“Örnek yorum metnidir.”</p><b>Örnek Kullanıcı</b></div>`+pub.map(r=>`<div class="c"><div class="st">${stars(r.rating)}</div><p>${esc(r.text)}</p><b>${esc(r.name)}</b> <small>· ${new Date(r.date).toLocaleDateString('tr-TR')}</small></div>`).join('')}rr();
+function say(el,ok,t){el.className='msg '+(ok?'ok':'er');el.textContent=t}
+const TBL={ideas:'applications',messages:'contact_messages',reviews_pending:'reviews'};
+const MAP={ideas:o=>({track_code:o.track,full_name:o.name,email:o.email,phone:o.phone||null,title:o.title,category:o.cat,description:o.desc,budget:o.budget||null,deadline:o.deadline||null}),messages:o=>({name:o.name,email:o.email,message:o.text}),reviews_pending:o=>({name:o.name,rating:o.rating,text:o.text})};
+async function send(form,msgEl,col,build,okText){form.onsubmit=async e=>{e.preventDefault();
+if(form.website.value)return;if(!form.checkValidity())return form.reportValidity();
+const b=form.querySelector('button');b.dataset.t=b.textContent;b.textContent='Gönderiliyor…';b.disabled=true;
+try{const {error}=await sb.from(TBL[col]).insert(MAP[col](build(new FormData(form))));if(error)throw error;form.reset();say(msgEl,true,okText+(col==='ideas'&&window.kxT?' Takip numaranız: '+window.kxT+' (lütfen saklayın).':''))}
+catch(err){say(msgEl,false,'Gönderilemedi: '+(err.message||'bilinmeyen hata'))}finally{b.disabled=false;b.textContent=b.dataset.t}}}
+const fd=f=>Object.fromEntries([...f].filter(([k])=>k!=='website'));
+send($('#fIdea'),$('#mIdea'),'ideas',fd0=>{const o=fd(fd0),n=new Date();o.track='KLX-'+n.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();window.kxT=o.track;return o},'Başvurunuz alındı. Onay e-postası adresinize gönderildi.');
+send($('#fMsg'),$('#mMsg'),'messages',fd0=>fd(fd0),'Mesajınız kaydedildi.');
+send($('#fRev'),$('#mRev'),'reviews_pending',fd0=>{const o=fd(fd0);o.rating=Math.min(5,Math.max(1,+o.rating||5));return o},'Yorumunuz alındı; onaydan sonra yayınlanacak.');
+const sb=supabase.createClient(KX.url,KX.key);
+sb.auth.getSession().then(({data:{session}})=>{if(session){$('#accBtn span').textContent='Hesabım';$('#accBtn').setAttribute('aria-label','Hesabım')}});
+async function init(){try{
+const [rv,pj]=await Promise.all([sb.from('reviews').select('name,rating,text,created_at').eq('approved',true).order('created_at',{ascending:false}),sb.from('projects').select('*').eq('published',true).order('sort')]);
+if(rv.data){pub=rv.data.map(r=>({...r,date:r.created_at}));rr()}
+if(pj.data&&pj.data.length){P=pj.data.map(p=>[p.title,p.category,p.description,p.tech||[],p]);cats=['Tümü',...new Set(P.map(p=>p[1]))];cat='Tümü';rp()}
+}catch(e){}}
+init();
+const TB=[['ideas','Başvurular'],['messages','Mesajlar'],['reviews_pending','Bekleyen Yorumlar']];let tab='ideas',un=null;
+function admin(){$('#admin').style.display='';$('#admInfo').textContent='Yalnızca sayfa sahibi (sunucu tarafında doğrulanan hesap) görür. Giriş/çıkış claude.ai hesabınızla yapılır.';
+$('#tabs').innerHTML=TB.map(t=>`<button class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
+un&&un();un=db.collection(tab).onSnapshot(s=>{const rows=s.docs.flatMap(d=>Object.entries(d.data()).filter(([k])=>k[0]==='e'&&typeof k==='string'&&k.length>3).map(([k,v])=>({id:d.id+'|'+k,...v}))).sort((a,b)=>b.date>a.date?1:-1);
+$('#admBody').innerHTML=`<p class="sub">Toplam: ${rows.length}</p><table>`+rows.map(r=>`<tr><td><b>${esc(r.title||r.name)}</b> <small>${esc(r.email||'')}</small><br>${esc(r.desc||r.text||'')}<br><small>${esc(r.cat||'')} ${esc(r.budget||'')} · ${esc(r.status)} · ${new Date(r.date).toLocaleString('tr-TR')}</small></td><td class="row">${tab==='reviews_pending'?`<button class="sm" data-a="pub" data-id="${r.id}">Onayla</button>`:tab==='ideas'?`<button class="sm" data-a="acc" data-id="${r.id}">Kabul</button><button class="sm" data-a="rej" data-id="${r.id}">Reddet</button>`:''}<button class="sm" data-a="del" data-id="${r.id}">Sil</button></td></tr>`).join('')+'</table>'},er=>{$('#admBody').textContent='Okunamadı: '+(er.message||er.code)})}
+
+const kxDead=async e=>{const a=e.target.dataset.a,id=e.target.dataset.id;if(!a)return;const [did,k]=id.split('|');const ref=db.collection(tab).doc(did);
+try{const d=(await ref.get()).data();const ent=d[k];
+if(a==='pub')await db.collection('reviews_public').doc(did+k).set({name:ent.name,text:ent.text,rating:ent.rating,date:ent.date});
+if(a==='acc'||a==='rej')await ref.update({[k]:{...ent,status:a==='acc'?'kabul':'red'}});
+else{delete d[k];await ref.set(d)}}
+catch(er){$('#admInfo').textContent='İşlem başarısız: '+(er.message||er.code)}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function rvAll(){document.querySelectorAll('.c,.kxc,.kxe,.kx-step,h2,.sub,form,.note').forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+try{if(window.VANTA&&!matchMedia('(prefers-reduced-motion:reduce)').matches)VANTA.NET({el:'.hero',mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x22c55e,backgroundColor:0x0a0b10,points:10,maxDistance:22,spacing:18})}catch(e){}
+rvAll();let rt;new MutationObserver(()=>{clearTimeout(rt);rt=setTimeout(rvAll,50)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.c');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+addEventListener('scroll',()=>document.querySelector('nav').classList.toggle('sc',scrollY>10),{passive:true});
+(()=>{const cv=$('#kxnet'),cx=cv.getContext('2d'),gl=$('#kxglow'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const secs=['hakkimizda','hizmetler','projeler','surec','yorumlar','fikir','iletisim'].map(i=>document.getElementById(i)),HU=[145,210,285,160,40,145,210];
+let W,H,cur=145,tgt=145;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+const ps=Array.from({length:innerWidth<600?45:70},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}));
+function pick(){const cy=innerHeight/2;let best=0,bd=1e9;secs.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=cy<r.top?r.top-cy:cy>r.bottom?cy-r.bottom:0;if(d<bd){bd=d;best=i}});tgt=HU[best];
+const el=secs[best].querySelector('h2')||secs[best],r=el.getBoundingClientRect(),x=(r.left+r.width/2)/innerWidth*100,y=Math.min(100,Math.max(0,(r.top+r.height/2)/innerHeight*100));
+gl.style.background=`radial-gradient(circle at ${x}% ${y}%,hsla(${cur},85%,50%,.35) 0%,transparent 60%)`}
+function frame(){cx.clearRect(0,0,W,H);cur+=(tgt-cur)*.05;pick();
+for(let i=0;i<ps.length;i++){const p=ps[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+cx.beginPath();cx.arc(p.x,p.y,2.5,0,6.283);cx.fillStyle=`hsl(${cur},85%,60%)`;cx.fill();
+for(let j=i+1;j<ps.length;j++){const q=ps[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<140){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.strokeStyle=`hsla(${cur},85%,60%,${1-d/140})`;cx.lineWidth=1;cx.stroke()}}}
+if(!reduce)requestAnimationFrame(frame)}
+frame();})();
+const upIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('up',e.isIntersecting)),{threshold:.6});document.querySelectorAll('.kx-ab').forEach(c=>upIO.observe(c));
+const LG={g:['Gizlilik Politikası',`<p>Formlarda paylaştığınız ad, e-posta, telefon, proje ve mesaj bilgileri yalnızca talebinizi değerlendirmek ve size dönüş yapmak için kullanılır.</p><p>Bilgileriniz reklam veya satış amacıyla üçüncü kişilerle paylaşılmaz. Silinmesini istemek için nebokava@gmail.com adresine yazabilirsiniz.</p>`],k:['KVKK Aydınlatma Metni',`<p><b>Veri sorumlusu:</b> KALVEX (nebokava@gmail.com).</p><p><b>İşlenen veriler:</b> ad-soyad, e-posta, telefon, proje ve mesaj içeriği.</p><p><b>Amaç:</b> başvuru ve mesajlarınızı değerlendirmek, size dönüş yapmak.</p><p><b>Haklarınız:</b> 6698 sayılı KVKK'nın 11. maddesi uyarınca verilerinize erişme, düzeltme ve silinmesini isteme haklarına sahipsiniz. Taleplerinizi nebokava@gmail.com adresine iletebilirsiniz.</p>`],c:['Çerez Politikası',`<p>Bu site çerez kullanmaz ve analitik ya da reklam amaçlı izleme yapmaz.</p><p>Seçtiğiniz açık/koyu tema ve (üye girişi yaparsanız) oturum bilginiz yalnızca tarayıcınızın yerel depolamasında saklanır.</p>`],u:['Kullanım Koşulları',`<p>Bu site Kalvex hizmetlerini tanıtmak için hazırlanmıştır. İçerikler bilgilendirme amaçlıdır ve bağlayıcı bir teklif niteliği taşımaz.</p><p>Gösterilen örnek projeler tanıtım amaçlıdır. Site içeriğinin hakları KALVEX'e aittir.</p>`]};
+document.querySelector('footer').onclick=e=>{const k=e.target.dataset.l;if(k)dlg(LG[k][0],LG[k][1])};
+(()=>{const A=$('#kxa'),F=$('#kxaF'),M=$('#kxaMsg'),C=document.querySelector('.kxa-card');let mode='in',user=null;
+const msg=(t,ok)=>{M.textContent=t;M.className='msg'+(t?(ok?' ok':' er'):'')};
+function setMode(m,anim){const apply=()=>{mode=m;A.dataset.m=m;$('#kxaT').textContent=m==='in'?'Giriş Yap':'Kayıt Ol';$('#kxaGo').textContent=m==='in'?'Giriş yap':'Hesap oluştur';$('#kxaFg').style.display=m==='in'?'':'none';A.querySelectorAll('.kxa-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#kxaP').autocomplete=m==='in'?'current-password':'new-password';msg('')};
+if(!anim)return apply();C.classList.add('fo');setTimeout(()=>{apply();C.classList.remove('fo');C.classList.add('fi');setTimeout(()=>C.classList.remove('fi'),260)},180)}
+function open(m){setMode(m||'in');A.classList.add('on');A.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#kxaE').focus(),350)}
+function close(){A.classList.remove('on');A.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+A.querySelectorAll('.kxa-tabs button').forEach(b=>b.onclick=()=>b.dataset.m!==mode&&setMode(b.dataset.m,true));
+$('#kxaX').onclick=close;document.querySelector('.kxa-bg').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&A.classList.contains('on'))close()});
+document.querySelectorAll('a[href="account.html"]').forEach(a=>a.addEventListener('click',e=>{if(!user){e.preventDefault();open('in')}}));
+F.onsubmit=async e=>{e.preventDefault();if(mode==='up'&&!$('#kxaName').value.trim())return msg('Lütfen adınızı yazın.');if(!F.checkValidity())return F.reportValidity();
+const b=$('#kxaGo'),t=b.textContent;b.disabled=true;b.textContent='Lütfen bekleyin…';
+try{if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email:$('#kxaE').value,password:$('#kxaP').value});if(error)throw error;F.reset();close()}
+else{const {data,error}=await sb.auth.signUp({email:$('#kxaE').value,password:$('#kxaP').value,options:{data:{full_name:$('#kxaName').value.trim()},emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;F.reset();if(data.session)close();else{setMode('in',true);setTimeout(()=>msg('Doğrulama bağlantısı e-postanıza gönderildi. Onayladıktan sonra giriş yapın.',true),450)}}}
+catch(err){msg('Hata: '+(err.message||'bilinmeyen hata'))}finally{b.disabled=false;b.textContent=t}};
+$('#kxaG').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)msg('Google girişi başarısız: '+error.message)};
+$('#kxaFg').onclick=async e=>{e.preventDefault();if(!$('#kxaE').value)return msg('Önce e-posta adresinizi yazın.');const {error}=await sb.auth.resetPasswordForEmail($('#kxaE').value,{redirectTo:location.href.split('#')[0]+'account.html'});msg(error?'Hata: '+error.message:'Şifre sıfırlama bağlantısı gönderildi.',!error)};
+sb.auth.onAuthStateChange((ev,se)=>{user=se&&se.user;const bt=$('#accBtn span');if(bt)bt.textContent=user?'Hesabım':'Giriş / Kayıt';$('#accBtn').setAttribute('aria-label',user?'Hesabım':'Giriş yap / Kayıt ol');if(ev==='SIGNED_IN'&&A.classList.contains('on'))close()});
+})();
+</script></body></html>
